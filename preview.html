@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Học Toán vui cùng cô Mai Linh</title>
+<style>
+  :root{
+    --pink:#ff6fae;
+    --pink2:#ffb6d5;
+    --yellow:#ffd95a;
+    --blue:#6ecbff;
+    --green:#71df9b;
+    --purple:#a68cff;
+    --ink:#5b3b57;
+    --white:#fff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 10% 10%, #fff 0 3%, transparent 3.2%),
+      radial-gradient(circle at 85% 12%, #fff7ad 0 4%, transparent 4.2%),
+      radial-gradient(circle at 18% 82%, #c6f5ff 0 5%, transparent 5.2%),
+      linear-gradient(135deg,#ffe4f1,#fff9cf 45%,#dff7ff);
+    overflow-x:hidden;
+  }
+  .sparkle{position:fixed;pointer-events:none;inset:0;overflow:hidden;z-index:0}
+  .sparkle span{position:absolute;font-size:24px;animation:float 7s linear infinite;opacity:.55}
+  @keyframes float{0%{transform:translateY(110vh) rotate(0)}100%{transform:translateY(-15vh) rotate(360deg)}}
+  .app{
+    position:relative; z-index:1;
+    max-width:900px; margin:auto; min-height:100vh;
+    padding:18px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card{
+    width:100%;
+    background:rgba(255,255,255,.94);
+    border:5px solid #fff;
+    border-radius:30px;
+    box-shadow:0 18px 45px rgba(139,68,112,.22);
+    padding:22px;
+  }
+  h1{
+    margin:4px 0 8px;
+    text-align:center;
+    color:#e94f98;
+    font-size:clamp(30px,6vw,56px);
+    text-shadow:0 3px 0 #fff,0 6px 0 #ffd2e7;
+  }
+  .sub{text-align:center;font-size:clamp(17px,3vw,24px);margin-bottom:18px}
+  .mascot{text-align:center;font-size:70px;animation:bounce 1.3s infinite}
+  @keyframes bounce{50%{transform:translateY(-10px)}}
+  .input-wrap{max-width:520px;margin:18px auto}
+  input{
+    width:100%; padding:16px 18px; border-radius:18px;
+    border:3px solid var(--pink2); font-size:20px; outline:none;
+    text-align:center; color:var(--ink); background:#fffafd;
+  }
+  input:focus{border-color:var(--pink);box-shadow:0 0 0 5px #ffd6e8}
+  button{
+    border:0; cursor:pointer; font-weight:800; border-radius:18px;
+    padding:15px 22px; font-size:20px; color:white;
+    box-shadow:0 7px 0 rgba(110,52,91,.18);
+    transition:.15s transform,.15s box-shadow;
+    touch-action:manipulation;
+  }
+  button:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(110,52,91,.18)}
+  .start-btn{display:block;margin:0 auto;background:linear-gradient(135deg,#ff5fa5,#ff9bc5);min-width:240px}
+  .hidden{display:none!important}
+  .topbar{
+    display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;
+    background:#fff4fa;border:2px solid #ffd2e7;border-radius:18px;padding:10px 14px;margin-bottom:16px
+  }
+  .pill{background:white;border-radius:14px;padding:9px 12px;font-size:17px;font-weight:800}
+  .progress{height:18px;background:#f0e5ee;border-radius:20px;overflow:hidden;margin:14px 0 22px}
+  .progress > div{height:100%;width:0;background:linear-gradient(90deg,#ff72ae,#ffd65a,#72dca0);transition:.3s}
+  .question-box{
+    text-align:center;border-radius:26px;padding:24px 10px;
+    background:linear-gradient(135deg,#fff7be,#ffe2f0);
+    border:4px dashed #ff91bd;
+    margin-bottom:20px
+  }
+  .q-label{font-size:18px;margin-bottom:8px}
+  .question{font-size:clamp(46px,10vw,86px);font-weight:900;color:#6f4b85;letter-spacing:2px}
+  .answers{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .ans{min-height:72px;font-size:30px}
+  .ans:nth-child(1){background:#ff77ac}
+  .ans:nth-child(2){background:#57bdf1}
+  .ans:nth-child(3){background:#f6bd3f}
+  .ans:nth-child(4){background:#69cf91}
+  .feedback{
+    min-height:54px;text-align:center;font-size:26px;font-weight:900;padding-top:10px
+  }
+  .correct{color:#18a75a}.wrong{color:#e74665}
+  .copyright{
+    margin-top:18px;text-align:center;font-size:14px;color:#9a6b8d
+  }
+  .result{text-align:center}
+  .trophy{font-size:90px}
+  .score-big{font-size:54px;color:#e94f98;font-weight:900;margin:8px}
+  .result-msg{font-size:23px;line-height:1.5}
+  .again{background:linear-gradient(135deg,#7e6df2,#b197ff);margin-top:12px}
+  .sound-btn{
+    position:fixed;right:15px;top:15px;z-index:5;
+    border-radius:50%;width:52px;height:52px;padding:0;background:#fff;color:#e94f98;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);font-size:24px
+  }
+  @media(max-width:560px){
+    .card{padding:16px;border-radius:24px}
+    .answers{gap:10px}
+    .ans{min-height:64px;font-size:27px;padding:10px}
+    .topbar{grid-template-columns:1fr 1fr}
+    .topbar .name{grid-column:1/-1}
+  }
+</style>
+</head>
+<body>
+<button class="sound-btn" id="soundBtn" aria-label="Bật tắt âm thanh">🔊</button>
+<div class="sparkle" aria-hidden="true">
+  <span style="left:5%;animation-delay:0s">⭐</span>
+  <span style="left:18%;animation-delay:2s">🌸</span>
+  <span style="left:35%;animation-delay:4s">✨</span>
+  <span style="left:52%;animation-delay:1s">🎈</span>
+  <span style="left:70%;animation-delay:5s">🌟</span>
+  <span style="left:87%;animation-delay:3s">💖</span>
+</div>
+
+<div class="app">
+  <main class="card">
+    <section id="startScreen">
+      <div class="mascot">🐰➕🧸</div>
+      <h1>HỌC TOÁN VUI</h1>
+      <div class="sub">Ôn bảng cộng có nhớ trong phạm vi 20</div>
+      <div class="input-wrap">
+        <input id="studentName" maxlength="30" placeholder="Nhập tên học sinh..." autocomplete="off" />
+      </div>
+      <button class="start-btn" id="startBtn">🚀 BẮT ĐẦU TRÒ CHƠI</button>
+      <div class="copyright">© Học Toán vui cùng cô Mai Linh</div>
+    </section>
+
+    <section id="gameScreen" class="hidden">
+      <div class="topbar">
+        <div class="pill name">👧 Học sinh: <span id="nameShow"></span></div>
+        <div class="pill">⭐ Điểm: <span id="scoreShow">0</span></div>
+        <div class="pill">📝 Câu: <span id="countShow">1/25</span></div>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div class="question-box">
+        <div class="q-label">Chọn đáp án đúng:</div>
+        <div class="question" id="questionText">9 + 6 = ?</div>
+      </div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="copyright">© Học Toán vui cùng cô Mai Linh</div>
+    </section>
+
+    <section id="resultScreen" class="hidden result">
+      <div class="trophy" id="trophy">🏆</div>
+      <h1>HOÀN THÀNH!</h1>
+      <div class="score-big"><span id="finalScore">0</span>/25 câu đúng</div>
+      <div class="result-msg" id="resultMsg"></div>
+      <button class="again" id="againBtn">🔁 CHƠI LẠI</button>
+      <div class="copyright">© Học Toán vui cùng cô Mai Linh</div>
+    </section>
+  </main>
+</div>
+
+<script>
+const TOTAL = 25;
+let questions = [], current = 0, score = 0, student = "";
+let soundOn = true, locked = false;
+
+const startScreen = document.getElementById("startScreen");
+const gameScreen = document.getElementById("gameScreen");
+const resultScreen = document.getElementById("resultScreen");
+const studentName = document.getElementById("studentName");
+const startBtn = document.getElementById("startBtn");
+const againBtn = document.getElementById("againBtn");
+const soundBtn = document.getElementById("soundBtn");
+
+function beep(type){
+  if(!soundOn) return;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioCtx();
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.connect(g); g.connect(ctx.destination);
+  if(type==="correct"){
+    o.frequency.setValueAtTime(660,ctx.currentTime);
+    o.frequency.setValueAtTime(880,ctx.currentTime+.10);
+    g.gain.setValueAtTime(.13,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.28);
+    o.start();o.stop(ctx.currentTime+.28);
+  }else{
+    o.frequency.setValueAtTime(220,ctx.currentTime);
+    o.frequency.setValueAtTime(160,ctx.currentTime+.12);
+    g.gain.setValueAtTime(.12,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.30);
+    o.start();o.stop(ctx.currentTime+.30);
+  }
+}
+
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuestions(){
+  const pool=[];
+  for(let a=2;a<=9;a++){
+    for(let b=2;b<=9;b++){
+      const sum=a+b;
+      if(sum>10 && sum<=18) pool.push({a,b,ans:sum});
+    }
+  }
+  shuffle(pool);
+  return pool.slice(0,TOTAL);
+}
+
+function makeOptions(correct){
+  const s = new Set([correct]);
+  const offsets = shuffle([-3,-2,-1,1,2,3,4,-4]);
+  for(const d of offsets){
+    const n=correct+d;
+    if(n>=4 && n<=20) s.add(n);
+    if(s.size===4) break;
+  }
+  while(s.size<4){
+    s.add(Math.floor(Math.random()*17)+4);
+  }
+  return shuffle([...s]);
+}
+
+function startGame(){
+  student = studentName.value.trim();
+  if(!student){
+    studentName.focus();
+    studentName.style.animation="none";
+    setTimeout(()=>studentName.style.animation="shake .3s",10);
+    return;
+  }
+  questions=buildQuestions(); current=0; score=0; locked=false;
+  document.getElementById("nameShow").textContent=student;
+  startScreen.classList.add("hidden");
+  resultScreen.classList.add("hidden");
+  gameScreen.classList.remove("hidden");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  locked=false;
+  const q=questions[current];
+  document.getElementById("questionText").textContent=`${q.a} + ${q.b} = ?`;
+  document.getElementById("scoreShow").textContent=score;
+  document.getElementById("countShow").textContent=`${current+1}/${TOTAL}`;
+  document.getElementById("progressBar").style.width=`${(current/TOTAL)*100}%`;
+  document.getElementById("feedback").textContent="";
+  document.getElementById("feedback").className="feedback";
+  const box=document.getElementById("answers");
+  box.innerHTML="";
+  makeOptions(q.ans).forEach(n=>{
+    const btn=document.createElement("button");
+    btn.className="ans";
+    btn.textContent=n;
+    btn.onclick=()=>chooseAnswer(n,btn);
+    box.appendChild(btn);
+  });
+}
+
+function chooseAnswer(n,btn){
+  if(locked) return;
+  locked=true;
+  const q=questions[current];
+  const fb=document.getElementById("feedback");
+  [...document.querySelectorAll(".ans")].forEach(b=>b.disabled=true);
+  if(n===q.ans){
+    score++;
+    btn.style.outline="6px solid #36d67c";
+    fb.textContent="🎉 Chính xác! Giỏi lắm!";
+    fb.classList.add("correct");
+    beep("correct");
+  }else{
+    btn.style.outline="6px solid #ff5b75";
+    [...document.querySelectorAll(".ans")].forEach(b=>{
+      if(Number(b.textContent)===q.ans) b.style.outline="6px solid #36d67c";
+    });
+    fb.textContent=`💪 Chưa đúng! Đáp án là ${q.ans}.`;
+    fb.classList.add("wrong");
+    beep("wrong");
+  }
+  document.getElementById("scoreShow").textContent=score;
+  setTimeout(()=>{
+    current++;
+    if(current<TOTAL) renderQuestion();
+    else showResult();
+  },1000);
+}
+
+function showResult(){
+  gameScreen.classList.add("hidden");
+  resultScreen.classList.remove("hidden");
+  document.getElementById("finalScore").textContent=score;
+  document.getElementById("progressBar").style.width="100%";
+  let msg="", trophy="🏆";
+  if(score===25){msg=`Xuất sắc, ${student}! Con đã trả lời đúng tất cả các câu!`;trophy="👑";}
+  else if(score>=20){msg=`Tuyệt vời, ${student}! Con nắm bảng cộng rất chắc rồi!`;trophy="🏆";}
+  else if(score>=15){msg=`Khá tốt, ${student}! Con luyện thêm một chút nữa nhé!`;trophy="🌟";}
+  else{msg=`Cố gắng lên, ${student}! Chơi lại để nhớ bảng cộng tốt hơn nhé!`;trophy="💖";}
+  document.getElementById("resultMsg").textContent=msg;
+  document.getElementById("trophy").textContent=trophy;
+  localStorage.setItem("ml_math_last",JSON.stringify({student,score,date:new Date().toLocaleString("vi-VN")}));
+}
+
+startBtn.addEventListener("click",startGame);
+studentName.addEventListener("keydown",e=>{if(e.key==="Enter")startGame()});
+againBtn.addEventListener("click",()=>{
+  resultScreen.classList.add("hidden");
+  startScreen.classList.remove("hidden");
+  studentName.value=student;
+});
+soundBtn.addEventListener("click",()=>{
+  soundOn=!soundOn;
+  soundBtn.textContent=soundOn?"🔊":"🔇";
+});
+</script>
+</body>
+</html>
